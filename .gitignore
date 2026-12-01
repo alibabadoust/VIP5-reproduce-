@@ -1,0 +1,16 @@
+# Dataset and image features
+data/
+features/
+vip5/
+
+# Training outputs
+snap/
+log/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Backup files
+*.bak
+test_feature.py

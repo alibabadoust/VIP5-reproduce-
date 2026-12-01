@@ -17,7 +17,7 @@ python -m torch.distributed.launch \
         --seed 2022 \
         --train $split \
         --valid $split \
-        --batch_size 36 \
+        --batch_size 10 \
         --optim adamw \
         --warmup_ratio 0.1 \
         --lr 1e-3 \

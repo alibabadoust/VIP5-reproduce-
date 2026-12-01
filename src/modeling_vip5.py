@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 
 from transformers.models.t5.modeling_t5 import (
-    T5LayerNorm, T5DenseReluDense, T5DenseGatedGeluDense, 
+    T5LayerNorm, T5DenseActDense, T5DenseGatedActDense, 
     T5PreTrainedModel, T5ForConditionalGeneration
 )
 from transformers.models.t5.configuration_t5 import T5Config
@@ -78,9 +78,9 @@ class T5LayerFF(nn.Module):
     def __init__(self, config):
         super().__init__()
         if config.feed_forward_proj == "relu":
-            self.DenseReluDense = T5DenseReluDense(config)
+            self.DenseReluDense = T5DenseActDense(config)
         elif config.feed_forward_proj == "gated-gelu":
-            self.DenseReluDense = T5DenseGatedGeluDense(config)
+            self.DenseReluDense = T5DenseGatedActDense(config)
         else:
             raise ValueError(
                 f"{self.config.feed_forward_proj} is not supported. Choose between `relu` and `gated-gelu`"
